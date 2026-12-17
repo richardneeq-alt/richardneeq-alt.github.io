@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undercloud Technology | Device Repairs &amp; Undercloud Security — Accra, Ghana</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp UI & service icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070D1F',
+                            900: '#0B132B',
+                            800: '#111D3B',
+                            700: '#1C2D56',
+                        },
+                        orangebrand: {
+                            DEFAULT: '#FF6B00',
+                            light: '#FF8533',
+                            dark: '#E66000',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom dark navy scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070D1F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1C2D56;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF6B00;
+        }
+        .hero-grid-bg {
+            background-color: #070D1F;
+            background-image: 
+                radial-gradient(circle at 82% 20%, rgba(255, 107, 0, 0.14), transparent 45%),
+                radial-gradient(circle at 12% 80%, rgba(28, 45, 86, 0.55), transparent 55%),
+                linear-gradient(to right, rgba(28, 45, 86, 0.28) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(28, 45, 86, 0.28) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+        }
+        .orange-cta {
+            background-color: #FF6B00;
+            color: #FFFFFF;
+        }
+        .orange-cta:hover {
+            background-color: #FF8533;
+        }
+        .card-navy {
+            background-color: #0B132B;
+            border: 1px solid #1C2D56;
+        }
+        .card-navy:hover {
+            border-color: #FF6B00;
+            background-color: #111D3B;
+        }
+        .typing-dot {
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-navy-950 text-slate-100 font-sans antialiased selection:bg-orangebrand selection:text-white overflow-x-hidden">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur-md border-b border-navy-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Undercloud Technology Brand Logo (Cloud & Shield SVG Mark) -->
+                <!-- SWAP LATER: Replace the SVG + text block below with your own logo image, e.g.:
+                     <img src="your-logo.png" alt="Undercloud Technology" class="h-12 w-auto object-contain" /> -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-xl bg-navy-800 border border-orangebrand/40 flex items-center justify-center shadow-lg shadow-orangebrand/10 group-hover:border-orangebrand transition-colors">
+                        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Undercloud Technology Cloud and Shield Logo">
+                            <!-- Cloud Outer Contour -->
+                            <path d="M9.5 23.5H26.2C29.4 23.5 32 21 32 17.8C32 14.9 29.8 12.4 26.9 12.1C25.8 8.3 22.3 5.5 18.1 5.5C13.2 5.5 9.2 9.3 8.9 14.1C6.2 14.6 4 17 4 19.9C4 21.9 6.5 23.5 9.5 23.5Z" stroke="#FF6B00" stroke-width="2.2" stroke-linejoin="round"/>
+                            <!-- Security Shield Inside Cloud -->
+                            <path d="M18 11.5L23 13.7V17.9C23 21.1 20.8 23.9 18 25C15.2 23.9 13 21.1 13 17.9V13.7L18 11.5Z" fill="#111D3B" stroke="#FF8533" stroke-width="1.8" stroke-linejoin="round"/>
+                            <!-- Checkmark Inside Shield -->
+                            <path d="M15.8 18.1L17.4 19.7L20.5 16.4" stroke="#FF6B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white">
+                            Under<span class="text-orangebrand">cloud</span>
+                        </span>
+                        <span class="text-[10px] font-bold tracking-[0.22em] uppercase text-slate-400 mt-1">
+                            Technology
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+                    <a href="#repairs" class="hover:text-orangebrand transition-colors">Services</a>
+                    <a href="#security" class="hover:text-orangebrand transition-colors">Undercloud Security</a>
+                    <a href="#booking" class="hover:text-orangebrand transition-colors">Book Appointment</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openAIChat('Hi Undercloud AI! Can you help me with a device repair or security quote?')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl orange-cta font-bold text-sm shadow-lg shadow-orangebrand/20 transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                        <i class="fa-solid fa-robot"></i>
+                        <span class="hidden sm:inline">Ask Undercloud AI</span>
+                        <span class="sm:hidden">Ask AI</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-navy-800 border border-navy-700 text-slate-200 hover:text-orangebrand">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-navy-700 space-y-2">
+                <a href="#repairs" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-orangebrand font-semibold">Services</a>
+                <a href="#security" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-orangebrand font-semibold">Undercloud Security</a>
+                <a href="#booking" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-orangebrand font-semibold">Book Appointment</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-orangebrand font-semibold">Contact &amp; WhatsApp</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative hero-grid-bg pt-14 pb-20 lg:pt-24 lg:pb-28 border-b border-navy-700 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Copy & CTAs -->
+                <div class="lg:col-span-7 space-y-7">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-navy-800 border border-orangebrand/35 text-xs sm:text-sm font-semibold text-orangebrand-light">
+                        <i class="fa-solid fa-location-dot text-orangebrand"></i>
+                        <span>Abossey Okai / Dr. Busia Highway, Accra &bull; Repairs &amp; Security</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.12]">
+                        Precision Device Repairs &amp; <span class="text-orangebrand">Undercloud Security</span> Built for Ghana.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+                        From iPhone, Android, and laptop hardware restoration to solar CCTV surveillance, smart video intercoms, biometric access control, and electric fencing—<strong class="text-white">Undercloud Technology</strong> keeps your devices and property protected.
+                    </p>
+
+                    <!-- Dual CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                        <a href="#booking" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl orange-cta font-bold text-base shadow-xl shadow-orangebrand/25 transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span>Book a Repair / Site Survey</span>
+                        </a>
+                        <button onclick="openAIChat('Hi Undercloud AI! Can you help me diagnose a device or plan a security setup?')" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-navy-800 hover:bg-navy-700 text-white border border-navy-700 hover:border-orangebrand font-bold text-base transition-all cursor-pointer">
+                            <i class="fa-solid fa-robot text-orangebrand"></i>
+                            <span>Ask Undercloud AI</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Status Bar -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-navy-700">
+                        <div>
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-white">Fast</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Same-Day Turnaround</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-orangebrand">24/7 AI</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Instant Tech Support</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-white">Accra</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Full Service Coverage</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Dark Navy Interactive AI Triage Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-navy-900 border border-navy-700 shadow-2xl shadow-black/40 p-6 sm:p-7 animate-float">
+                        <!-- Top Status Header -->
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-navy-700">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl bg-navy-800 border border-orangebrand/40 flex items-center justify-center text-orangebrand">
+                                    <i class="fa-solid fa-microchip text-lg"></i>
+                                </div>
+                                <div>
+                                    <h2 class="font-display font-bold text-white text-sm sm:text-base">Undercloud AI Triage</h2>
+                                    <p class="text-xs text-orangebrand-light font-medium flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-orangebrand inline-block animate-pulse"></span> Online &bull; Instant Diagnostics
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-lg bg-navy-800 border border-navy-700 text-[11px] font-bold text-slate-300">
+                                Accra HQ
+                            </span>
+                        </div>
+
+                        <!-- Live Status Cards -->
+                        <div class="space-y-3.5 text-sm">
+                            <div class="p-4 rounded-2xl bg-navy-800 border border-navy-700 hover:border-orangebrand/60 transition-colors">
+                                <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5 font-medium">
+                                    <span><i class="fa-solid fa-mobile-screen-button text-orangebrand mr-1.5"></i>Device Repair Lab</span>
+                                    <span class="text-orangebrand-light font-bold">Express Queue</span>
+                                </div>
+                                <p class="text-slate-200 font-medium leading-snug">iPhone &amp; Android Screens, Batteries, Charging ICs &amp; Laptop Motherboards.</p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-navy-800 border border-navy-700 hover:border-orangebrand/60 transition-colors">
+                                <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5 font-medium">
+                                    <span><i class="fa-solid fa-shield-halved text-orangebrand mr-1.5"></i>Undercloud Security</span>
+                                    <span class="text-orangebrand-light font-bold">Homes &amp; Businesses</span>
+                                </div>
+                                <p class="text-slate-200 font-medium leading-snug">Solar CCTV Systems, Video Intercoms, Biometric/RFID &amp; Electric Fencing.</p>
+                            </div>
+
+                            <!-- Quick Launch Prompt -->
+                            <div class="pt-2">
+                                <button onclick="openAIChat('I need help diagnosing a phone or laptop issue.')" class="w-full py-3.5 px-4 rounded-xl bg-navy-950 hover:bg-orangebrand text-orangebrand-light hover:text-white border border-orangebrand/40 font-bold text-sm flex items-center justify-between transition-all cursor-pointer group">
+                                    <span>Start instant AI diagnosis or quote</span>
+                                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TABBED SERVICES SHOWCASE ==================== -->
+    <section id="repairs" class="py-20 lg:py-24 bg-navy-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header + Tabs -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-orangebrand font-bold tracking-wider uppercase text-xs sm:text-sm">Two Specialized Divisions</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+                        Hardware Repairs &amp; Physical Security
+                    </h2>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="inline-flex p-1.5 rounded-xl bg-navy-950 border border-navy-700 self-start md:self-auto" role="tablist">
+                    <button id="tab-all" onclick="filterServices('all')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold orange-cta shadow transition-all cursor-pointer">
+                        All Services
+                    </button>
+                    <button id="tab-repairs" onclick="filterServices('repairs')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-orangebrand transition-all cursor-pointer">
+                        Device Repairs
+                    </button>
+                    <button id="tab-security" onclick="filterServices('security')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-orangebrand transition-all cursor-pointer">
+                        Undercloud Security
+                    </button>
+                </div>
+            </div>
+
+            <!-- Division 1: Device Repairs -->
+            <div id="group-repairs" class="mb-16">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-navy-800 border border-orangebrand/40 flex items-center justify-center text-orangebrand">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Device Repairs</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Service Card 1 -->
+                    <div class="group rounded-2xl card-navy p-6 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-navy-800 border border-orangebrand/35 flex items-center justify-center text-orangebrand text-xl mb-5 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-mobile-screen"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-white mb-2">iPhone &amp; Android Screens</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Factory-grade OLED/LCD screen replacements for iPhone, Samsung, Pixel, and major Android devices with clean sealing and touch testing.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-navy-700 flex items-center justify-between">
+                            <button onclick="selectBookingService('Mobile Repair', 'Screen replacement needed')" class="text-xs font-bold text-orangebrand hover:text-orangebrand-light flex items-center gap-1.5 cursor-pointer">
+                                <span>Book Repair</span> <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="openAIChat('My phone screen is cracked or flickering. What should I know before replacing it?')" class="text-xs font-semibold text-slate-400 hover:text-orangebrand cursor-pointer">
+                                Ask AI
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 2 -->
+                    <div class="group rounded-2xl card-navy p-6 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-navy-800 border border-orangebrand/35 flex items-center justify-center text-orangebrand-light text-xl mb-5 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-battery-three-quarters"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-white mb-2">Battery &amp; Charging IC Repairs</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                High-capacity battery swaps, charging port replacements, and precision Tristar/Hydra charging IC micro-soldering.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-navy-700 flex items-center justify-between">
+                            <button onclick="selectBookingService('Mobile Repair', 'Battery or charging IC repair')" class="text-xs font-bold text-orangebrand hover:text-orangebrand-light flex items-center gap-1.5 cursor-pointer">
+                                <span>Book Repair</span> <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="openAIChat('My phone is not charging properly or drains fast. Could it be the battery or charging IC?')" class="text-xs font-semibold text-slate-400 hover:text-orangebrand cursor-pointer">
+                                Ask AI
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="group rounded-2xl card-navy p-6 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-navy-800 border border-orangebrand/35 flex items-center justify-center text-orangebrand text-xl mb-5 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-white mb-2">Laptop Motherboard Care</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Component-level diagnostics, liquid-damage recovery, power-rail repair, SSD/RAM upgrades, and thermal servicing for MacBook, HP, Dell &amp; Lenovo.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-navy-700 flex items-center justify-between">
+                            <button onclick="selectBookingService('Laptop Repair', 'Laptop motherboard or hardware troubleshooting')" class="text-xs font-bold text-orangebrand hover:text-orangebrand-light flex items-center gap-1.5 cursor-pointer">
+                                <span>Book Repair</span> <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="openAIChat('My laptop won’t power on or is overheating. Can Undercloud inspect the motherboard?')" class="text-xs font-semibold text-slate-400 hover:text-orangebrand cursor-pointer">
+                                Ask AI
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 4 -->
+                    <div class="group rounded-2xl card-navy p-6 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-navy-800 border border-orangebrand/35 flex items-center justify-center text-orangebrand-light text-xl mb-5 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-stethoscope"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-white mb-2">Software &amp; Diagnostics</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Comprehensive hardware testing, OS re-installation, boot-loop fixes, malware cleanup, and safe data recovery for phones and laptops.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-navy-700 flex items-center justify-between">
+                            <button onclick="selectBookingService('Laptop Repair', 'Software troubleshooting & full diagnostic')" class="text-xs font-bold text-orangebrand hover:text-orangebrand-light flex items-center gap-1.5 cursor-pointer">
+                                <span>Book Diagnostic</span> <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="openAIChat('I need software troubleshooting or a full diagnostic for my device. How does it work?')" class="text-xs font-semibold text-slate-400 hover:text-orangebrand cursor-pointer">
+                                Ask AI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Division 2: Undercloud Security -->
+            <div id="security">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-navy-800 border border-orangebrand/40 flex items-center justify-center text-orangebrand">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Undercloud Security Division</h3>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-orangebrand-light bg-navy-800 border border-orangebrand/35 px-3.5 py-1.5 rounded-full self-start sm:self-auto">
+                        Homes &bull; Offices &bull; Warehouses &bull; Retail
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Security Card 1 -->
+                    <div class="group rounded-2xl card-navy p-6 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-navy-800 border border-orangebrand/35 flex items-center justify-center text-orangebrand text-xl mb-5 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-solar-panel"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-white mb-2">Solar CCTV Systems</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Always-on HD &amp; 4K solar-powered and wired IP CCTV cameras with night vision, motion alerts, and remote mobile viewing—ideal for Ghana’s power conditions.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-navy-700 flex items-center justify-between">
+                            <button onclick="selectBookingService('Solar CCTV', 'Site survey for Solar CCTV camera installation')" class="text-xs font-bold text-orangebrand hover:text-orangebrand-light flex items-center gap-1.5 cursor-pointer">
+                                <span>Request Site Survey</span> <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="openAIChat('Can you recommend a Solar CCTV camera setup for my home or shop in Accra?')" class="text-xs font-semibold text-slate-400 hover:text-orangebrand cursor-pointer">
+                                Ask AI
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Security Card 2 -->
+                    <div class="group rounded-2xl card-navy p-6 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-navy-800 border border-orangebrand/35 flex items-center justify-center text-orangebrand-light text-xl mb-5 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-bell-concierge"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-white mb-2">Video Intercoms</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Two-way audio/video gate stations, indoor touch monitors, and mobile app remote gate unlocking for homes, apartments, and corporate offices.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-navy-700 flex items-center justify-between">
+                            <button onclick="selectBookingService('Video Intercom', 'Smart video intercom installation')" class="text-xs font-bold text-orangebrand hover:text-orangebrand-light flex items-center gap-1.5 cursor-pointer">
+                                <span>Book Quote</span> <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="openAIChat('How do video intercoms work for a residential gate or apartment?')" class="text-xs font-semibold text-slate-400 hover:text-orangebrand cursor-pointer">
+                                Ask AI
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Security Card 3 -->
+                    <div class="group rounded-2xl card-navy p-6 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-navy-800 border border-orangebrand/35 flex items-center justify-center text-orangebrand text-xl mb-5 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-fingerprint"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-white mb-2">Biometric &amp; RFID Access</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Fingerprint, facial recognition, and RFID keycard door access control with staff attendance logs and heavy-duty magnetic lock integration.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-navy-700 flex items-center justify-between">
+                            <button onclick="selectBookingService('Access Control', 'Biometric or RFID door access control system')" class="text-xs font-bold text-orangebrand hover:text-orangebrand-light flex items-center gap-1.5 cursor-pointer">
+                                <span>Book Quote</span> <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="openAIChat('I need biometric or RFID access control for our office doors. What do you recommend?')" class="text-xs font-semibold text-slate-400 hover:text-orangebrand cursor-pointer">
+                                Ask AI
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Security Card 4 -->
+                    <div class="group rounded-2xl card-navy p-6 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-navy-800 border border-orangebrand/35 flex items-center justify-center text-orangebrand-light text-xl mb-5 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-white mb-2">Electric Fencing</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Non-lethal deterrent perimeter energizing systems with battery backup, tamper-alarm sirens, and weatherproof multi-strand wiring.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-navy-700 flex items-center justify-between">
+                            <button onclick="selectBookingService('Electric Fencing', 'Perimeter electric fence installation & energizer setup')" class="text-xs font-bold text-orangebrand hover:text-orangebrand-light flex items-center gap-1.5 cursor-pointer">
+                                <span>Request Site Survey</span> <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="openAIChat('What goes into installing electric fencing around a compound in Accra?')" class="text-xs font-semibold text-slate-400 hover:text-orangebrand cursor-pointer">
+                                Ask AI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE APPOINTMENT & QUOTE BOOKING SECTION ==================== -->
+    <section id="booking" class="py-20 lg:py-24 bg-navy-950 border-t border-navy-700 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Info Panel -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-orangebrand font-bold tracking-wider uppercase text-xs sm:text-sm">Fast Scheduling</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                        Book a Repair Slot or Security Site Survey
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Reserve a diagnostic window at our Abossey Okai / Accra workshop or schedule an on-site security survey anywhere in Greater Accra. Dispatch your booking straight to our WhatsApp desk for rapid confirmation.
+                    </p>
+
+                    <!-- Direct Contact Cards -->
+                    <div class="space-y-4 pt-2">
+                        <a href="tel:0204342420" class="flex items-center gap-4 p-4 rounded-2xl bg-navy-900 border border-navy-700 hover:border-orangebrand transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-navy-800 border border-orangebrand/35 text-orangebrand flex items-center justify-center text-lg group-hover:bg-orangebrand group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400 font-semibold">Direct Service Line</div>
+                                <div class="font-display font-bold text-lg text-white">020 434 2420</div>
+                            </div>
+                        </a>
+
+                        <a href="https://wa.me/233545580639" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-navy-900 border border-navy-700 hover:border-orangebrand transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-navy-800 border border-orangebrand/35 text-orangebrand flex items-center justify-center text-xl group-hover:bg-orangebrand group-hover:text-white transition-colors">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400 font-semibold">WhatsApp Technical Desk</div>
+                                <div class="font-display font-bold text-lg text-white">054 558 0639</div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- CloudTech App Callout -->
+                    <div class="p-5 rounded-2xl bg-navy-800 border border-navy-700">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="px-2.5 py-0.5 rounded-md orange-cta text-[11px] font-bold uppercase">Ecosystem</span>
+                            <span class="font-display font-bold text-white text-sm">CloudTech Companion App</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Track repair status milestones, view diagnostic notes, and manage your Undercloud Security maintenance logs seamlessly through the <strong class="text-white">CloudTech</strong> mobile app.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Booking Form -->
+                <div class="lg:col-span-7">
+                    <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="rounded-3xl bg-navy-900 border border-navy-700 shadow-2xl shadow-black/40 p-6 sm:p-8 space-y-5">
+                        <div class="flex items-center justify-between border-b border-navy-700 pb-4">
+                            <h3 class="font-display font-bold text-xl text-white">Service &amp; Quote Request</h3>
+                            <span class="text-xs font-medium text-slate-400"><span class="text-orangebrand">*</span> Required fields</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="custName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Full Name <span class="text-orangebrand">*</span></label>
+                                <input type="text" id="custName" required placeholder="e.g., Kwame Mensah" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 focus:outline-none focus:border-orangebrand text-sm">
+                            </div>
+
+                            <div>
+                                <label for="custPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Phone / WhatsApp <span class="text-orangebrand">*</span></label>
+                                <input type="tel" id="custPhone" required placeholder="e.g., 024 000 0000" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 focus:outline-none focus:border-orangebrand text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="serviceCategory" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Service Division <span class="text-orangebrand">*</span></label>
+                                <select id="serviceCategory" required class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white focus:outline-none focus:border-orangebrand text-sm">
+                                    <option value="Mobile Repair">Device Repairs: iPhone &amp; Android</option>
+                                    <option value="Laptop Repair">Device Repairs: Laptop &amp; Software</option>
+                                    <option value="Solar CCTV">Undercloud Security: Solar CCTV Systems</option>
+                                    <option value="Video Intercom">Undercloud Security: Video Intercom</option>
+                                    <option value="Access Control">Undercloud Security: Biometric / RFID Access</option>
+                                    <option value="Electric Fencing">Undercloud Security: Electric Fencing</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="custLocation" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Area / Location in Accra</label>
+                                <input type="text" id="custLocation" placeholder="e.g., Abossey Okai, East Legon, Osu, Spintex" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 focus:outline-none focus:border-orangebrand text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="serviceDetails" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Device Model &amp; Issue / Property Details <span class="text-orangebrand">*</span></label>
+                            <textarea id="serviceDetails" rows="3" required placeholder="Describe your device model & fault (e.g., iPhone 14 Pro flickering screen) OR property details (e.g., 4-bedroom house needing solar CCTV & electric fence)..." class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 focus:outline-none focus:border-orangebrand text-sm"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="prefDate" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Preferred Date <span class="text-orangebrand">*</span></label>
+                                <input type="date" id="prefDate" required class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white focus:outline-none focus:border-orangebrand text-sm">
+                            </div>
+
+                            <div>
+                                <label for="prefTime" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Preferred Time Window</label>
+                                <select id="prefTime" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white focus:outline-none focus:border-orangebrand text-sm">
+                                    <option value="Morning (9:00 AM - 12:00 PM)">Morning (9:00 AM - 12:00 PM)</option>
+                                    <option value="Afternoon (12:00 PM - 4:00 PM)">Afternoon (12:00 PM - 4:00 PM)</option>
+                                    <option value="Late Afternoon (4:00 PM - 6:30 PM)">Late Afternoon (4:00 PM - 6:30 PM)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                            <button type="submit" class="flex-1 py-3.5 px-6 rounded-xl orange-cta font-bold text-sm sm:text-base shadow-lg shadow-orangebrand/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span>Confirm Booking Request</span>
+                            </button>
+                            <button type="button" onclick="sendBookingDirectToWhatsApp()" class="py-3.5 px-5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 hover:border-orangebrand text-white font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-lg text-orangebrand"></i>
+                                <span>Send via WhatsApp</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER & CONTACT BAR ==================== -->
+    <footer id="contact" class="bg-navy-900 border-t border-navy-700 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-navy-700">
+                <!-- Brand Info with Cloud & Shield SVG Logo -->
+                <!-- SWAP LATER: Replace SVG + text block below with your own logo image if desired -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-navy-800 border border-orangebrand/40 flex items-center justify-center">
+                            <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M9.5 23.5H26.2C29.4 23.5 32 21 32 17.8C32 14.9 29.8 12.4 26.9 12.1C25.8 8.3 22.3 5.5 18.1 5.5C13.2 5.5 9.2 9.3 8.9 14.1C6.2 14.6 4 17 4 19.9C4 21.9 6.5 23.5 9.5 23.5Z" stroke="#FF6B00" stroke-width="2.2" stroke-linejoin="round"/>
+                                <path d="M18 11.5L23 13.7V17.9C23 21.1 20.8 23.9 18 25C15.2 23.9 13 21.1 13 17.9V13.7L18 11.5Z" fill="#111D3B" stroke="#FF8533" stroke-width="1.8" stroke-linejoin="round"/>
+                                <path d="M15.8 18.1L17.4 19.7L20.5 16.4" stroke="#FF6B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="flex flex-col leading-none">
+                            <span class="font-display font-extrabold text-xl tracking-tight text-white">
+                                Under<span class="text-orangebrand">cloud</span>
+                            </span>
+                            <span class="text-[9px] font-bold tracking-[0.2em] uppercase text-slate-400 mt-0.5">
+                                Technology
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Undercloud Technology &amp; Undercloud Security. Delivering precision hardware repairs and modern electronic security systems in Abossey Okai / Dr. Busia Highway, Accra, Ghana.
+                    </p>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Services</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li><a href="#repairs" class="hover:text-orangebrand transition-colors">iPhone &amp; Android Repairs</a></li>
+                        <li><a href="#repairs" class="hover:text-orangebrand transition-colors">Laptop Motherboard &amp; Software</a></li>
+                        <li><a href="#security" class="hover:text-orangebrand transition-colors">Solar CCTV Surveillance</a></li>
+                        <li><a href="#security" class="hover:text-orangebrand transition-colors">Video Intercoms &amp; Biometric Access</a></li>
+                        <li><a href="#security" class="hover:text-orangebrand transition-colors">Electric Fencing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Direct Contact -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Contact Accra HQ</h4>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-orangebrand w-4"></i>
+                            <a href="tel:0204342420" class="hover:text-orangebrand font-medium">020 434 2420</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-orangebrand w-4"></i>
+                            <a href="https://wa.me/233545580639" target="_blank" rel="noopener noreferrer" class="hover:text-orangebrand font-medium">054 558 0639 (WhatsApp)</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-location-dot text-orangebrand w-4"></i>
+                            <span>Abossey Okai / Dr. Busia Highway, Accra</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- CloudTech Mobile App -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">CloudTech App</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                        Manage your repair tickets, warranty records, and security site maintenance with our companion mobile platform, <span class="text-white font-bold">CloudTech</span>.
+                    </p>
+                    <button onclick="openAIChat('Tell me about the CloudTech companion app and how I can track my repairs.')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 hover:border-orangebrand text-xs font-bold text-white transition-colors cursor-pointer">
+                        <i class="fa-solid fa-mobile-screen-button text-orangebrand"></i>
+                        <span>Ask AI about CloudTech</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-medium">
+                <p>&copy; <span id="currentYear"></span> Undercloud Technology. All rights reserved. Abossey Okai / Accra, Ghana.</p>
+                <div class="flex items-center gap-5">
+                    <span>Undercloud Repairs</span>
+                    <span>&bull;</span>
+                    <span>Undercloud Security</span>
+                    <span>&bull;</span>
+                    <span>CloudTech Platform</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOOKING CONFIRMATION MODAL ==================== -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="bg-navy-900 border border-navy-700 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-full bg-navy-800 border border-orangebrand/40 flex items-center justify-center text-orangebrand text-xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <button onclick="closeBookingModal()" class="text-slate-400 hover:text-white p-2 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div>
+                <h3 class="font-display font-bold text-xl text-white">Booking Summary Ready!</h3>
+                <p class="text-sm text-slate-300 mt-1">
+                    Your request has been logged. For fastest technician dispatch in Accra, send this summary directly to our WhatsApp desk (<strong class="text-white">054 558 0639</strong>).
+                </p>
+            </div>
+            <div id="modalSummaryBox" class="p-4 rounded-2xl bg-navy-950 border border-navy-700 text-xs text-slate-200 whitespace-pre-line font-mono leading-relaxed"></div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a id="modalWhatsAppLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl orange-cta font-bold text-sm text-center flex items-center justify-center gap-2 shadow-lg shadow-orangebrand/20">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Send to WhatsApp</span>
+                </a>
+                <button onclick="closeBookingModal()" class="py-3 px-4 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-white font-semibold text-sm cursor-pointer">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING UNDERCLOUD AI WIDGET ==================== -->
+    <!-- Floating Trigger Button -->
+    <button id="aiLauncherBtn" onclick="toggleAIChat()" aria-label="Open Undercloud AI Assistant" class="fixed bottom-5 right-5 z-50 flex items-center gap-3 px-5 py-3.5 rounded-full orange-cta font-bold shadow-2xl shadow-orangebrand/35 transition-all transform hover:scale-105 cursor-pointer">
+        <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-85"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+        </span>
+        <i class="fa-solid fa-robot text-lg"></i>
+        <span class="text-sm sm:text-base">Undercloud AI</span>
+    </button>
+
+    <!-- Chat Drawer Window (Deep Navy + Safety Orange Theme) -->
+    <div id="aiChatDrawer" class="fixed bottom-20 right-4 sm:right-6 z-50 hidden flex-col w-[calc(100vw-2rem)] sm:w-[410px] h-[540px] max-h-[78vh] rounded-3xl bg-navy-900 border border-navy-700 shadow-2xl shadow-black/60 overflow-hidden">
+        
+        <!-- Drawer Header -->
+        <div class="bg-navy-800 border-b border-navy-700 px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-navy-950 border border-orangebrand/50 flex items-center justify-center text-orangebrand">
+                    <i class="fa-solid fa-robot text-sm"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h3 class="font-display font-bold text-sm text-white">Undercloud AI</h3>
+                        <span class="px-1.5 py-0.5 rounded orange-cta text-[10px] font-bold">LIVE</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400">Tech Repair &amp; Security Advisor &bull; Accra</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button onclick="resetAIChat()" title="Reset Conversation" class="p-2 rounded-lg text-slate-400 hover:text-orangebrand hover:bg-navy-700 transition-colors cursor-pointer">
+                    <i class="fa-solid fa-rotate-right text-xs"></i>
+                </button>
+                <button onclick="toggleAIChat()" title="Close Chat" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-navy-700 transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Messages Container -->
+        <div id="aiChatMessages" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-navy-950 text-sm">
+            <!-- Initial Welcome Message -->
+            <div class="flex items-start gap-2.5">
+                <div class="w-7 h-7 rounded-lg bg-navy-800 border border-orangebrand/40 flex items-center justify-center text-orangebrand text-xs shrink-0 mt-0.5">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div class="bg-navy-900 border border-navy-700 rounded-2xl rounded-tl-none px-3.5 py-2.5 text-slate-200 leading-relaxed">
+                    Akwaaba! 👋 I’m <strong class="text-white">Undercloud AI</strong>, your technical &amp; security advisor in Accra.<br><br>
+                    How can I help you today? I can help troubleshoot a phone/laptop issue, recommend <strong class="text-orangebrand">Undercloud Security</strong> setups (solar CCTV, intercoms, access control, electric fencing), or prepare a booking summary.
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick-Reply Suggestion Chips -->
+        <div class="px-3 py-2.5 bg-navy-900 border-t border-navy-700 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button onclick="sendQuickChip('Diagnose a phone or laptop issue')" class="shrink-0 px-3 py-1 rounded-full bg-navy-800 hover:bg-orangebrand text-orangebrand-light hover:text-white border border-navy-700 text-xs font-semibold transition-colors cursor-pointer">
+                Diagnose phone issue
+            </button>
+            <button onclick="sendQuickChip('I want a Solar CCTV quote for my shop in Accra')" class="shrink-0 px-3 py-1 rounded-full bg-navy-800 hover:bg-orangebrand text-orangebrand-light hover:text-white border border-navy-700 text-xs font-semibold transition-colors cursor-pointer">
+                Solar CCTV quote
+            </button>
+            <button onclick="sendQuickChip('Help me book a laptop repair')" class="shrink-0 px-3 py-1 rounded-full bg-navy-800 hover:bg-orangebrand text-orangebrand-light hover:text-white border border-navy-700 text-xs font-semibold transition-colors cursor-pointer">
+                Book a laptop repair
+            </button>
+            <button onclick="sendQuickChip('What are your contact details and WhatsApp number?')" class="shrink-0 px-3 py-1 rounded-full bg-navy-800 hover:bg-orangebrand text-orangebrand-light hover:text-white border border-navy-700 text-xs font-semibold transition-colors cursor-pointer">
+                Contact &amp; WhatsApp
+            </button>
+        </div>
+
+        <!-- One-Click WhatsApp Summary Handoff Bar -->
+        <div class="px-3 py-2 bg-navy-800 border-t border-navy-700 flex items-center justify-between gap-2">
+            <button onclick="sendChatSummaryToWhatsApp()" class="w-full py-2 px-3 rounded-xl bg-navy-950 hover:bg-orangebrand text-orangebrand-light hover:text-white border border-orangebrand/35 text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>Send Chat Summary to WhatsApp (054 558 0639)</span>
+            </button>
+        </div>
+
+        <!-- Chat Input Bar -->
+        <form onsubmit="handleAIChatSubmit(event)" class="p-3 bg-navy-900 border-t border-navy-700 flex items-center gap-2">
+            <input type="text" id="aiUserInput" placeholder="Describe your device or security need..." autocomplete="off" class="flex-1 px-3.5 py-2.5 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-orangebrand">
+            <button type="submit" id="aiSendBtn" aria-label="Send Message" class="w-10 h-10 rounded-xl orange-cta flex items-center justify-center shrink-0 transition-colors cursor-pointer shadow-md">
+                <i class="fa-solid fa-paper-plane text-sm"></i>
+            </button>
+        </form>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC & GEMINI AI INTEGRATION ==================== -->
+    <script>
+        // Set dynamic footer year & default booking date to today
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        const dateInput = document.getElementById('prefDate');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+            dateInput.value = today;
+        }
+
+        // Mobile Navigation Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Service Division Filter Tabs
+        function filterServices(category) {
+            const repairsGroup = document.getElementById('group-repairs');
+            const securityGroup = document.getElementById('security');
+            const tabs = {
+                all: document.getElementById('tab-all'),
+                repairs: document.getElementById('tab-repairs'),
+                security: document.getElementById('tab-security')
+            };
+
+            Object.values(tabs).forEach(tab => {
+                tab.classList.remove('orange-cta', 'shadow', 'font-bold');
+                tab.classList.add('text-slate-300', 'font-semibold');
+            });
+
+            tabs[category].classList.add('orange-cta', 'shadow', 'font-bold');
+            tabs[category].classList.remove('text-slate-300', 'font-semibold');
+
+            if (category === 'all') {
+                repairsGroup.classList.remove('hidden');
+                securityGroup.classList.remove('hidden');
+            } else if (category === 'repairs') {
+                repairsGroup.classList.remove('hidden');
+                securityGroup.classList.add('hidden');
+            } else if (category === 'security') {
+                repairsGroup.classList.add('hidden');
+                securityGroup.classList.remove('hidden');
+            }
+        }
+
+        // Pre-fill Booking Form from Service Cards
+        function selectBookingService(categoryValue, presetNote) {
+            const categorySelect = document.getElementById('serviceCategory');
+            const detailsField = document.getElementById('serviceDetails');
+            const bookingSection = document.getElementById('booking');
+
+            if (categorySelect) categorySelect.value = categoryValue;
+            if (detailsField && !detailsField.value.trim()) {
+                detailsField.value = presetNote + ' — ';
+            }
+            bookingSection.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => detailsField.focus(), 500);
+        }
+
+        // Format Booking Summary Text
+        function buildBookingSummaryText() {
+            const name = document.getElementById('custName').value.trim() || 'Not provided';
+            const phone = document.getElementById('custPhone').value.trim() || 'Not provided';
+            const category = document.getElementById('serviceCategory').value;
+            const location = document.getElementById('custLocation').value.trim() || 'Accra';
+            const details = document.getElementById('serviceDetails').value.trim() || 'General inquiry';
+            const date = document.getElementById('prefDate').value || 'Flexible';
+            const time = document.getElementById('prefTime').value;
+
+            return `*UNDERCLOUD TECHNOLOGY BOOKING*\n` +
+                   `• *Name:* ${name}\n` +
+                   `• *Phone:* ${phone}\n` +
+                   `• *Service:* ${category}\n` +
+                   `• *Location:* ${location}\n` +
+                   `• *Preferred Slot:* ${date} (${time})\n` +
+                   `• *Details:* ${details}`;
+        }
+
+        // Handle Booking Form Submission
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            const summary = buildBookingSummaryText();
+            const waUrl = `https://wa.me/233545580639?text=${encodeURIComponent(summary)}`;
+
+            document.getElementById('modalSummaryBox').textContent = summary.replace(/\*/g, '');
+            document.getElementById('modalWhatsAppLink').href = waUrl;
+
+            const modal = document.getElementById('bookingModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function sendBookingDirectToWhatsApp() {
+            const summary = buildBookingSummaryText();
+            const waUrl = `https://wa.me/233545580639?text=${encodeURIComponent(summary)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // ==================== UNDERCLOUD AI CHAT ENGINE (GEMINI API) ====================
+        const apiKey = ""; // Canvas runtime injects API key automatically
+        const geminiModel = "gemini-3-flash-preview";
+
+        const UNDERCLOUD_SYSTEM_INSTRUCTION = `
+You are Undercloud AI, the official AI Technical & Security Advisor for Undercloud Technology (and its security division, Undercloud Security), located in Abossey Okai / Accra, Ghana.
+
+Your core responsibilities:
+1. Device Repairs Diagnostics:
+   - Help customers troubleshoot smartphone (iPhone, Samsung, Pixel, Android) and laptop (MacBook, HP, Dell, Lenovo, ASUS) issues including screens, batteries, charging ICs, motherboards, and software.
+   - Ask 1–2 concise clarifying questions if needed (e.g., model, symptoms, liquid exposure).
+   - Provide safe, practical initial checks without risking further hardware damage.
+   - NEVER invent fake fixed prices. Explain that final repair quotes depend on physical inspection/part grade in GHS (Ghana Cedis) and invite them to book a diagnostic at our Accra workshop or via WhatsApp (054 558 0639).
+
+2. Undercloud Security Consultation:
+   - Advise residential, shop, warehouse, and corporate clients in Accra on:
+     * Solar CCTV Systems (always-on solar/wired HD & 4K IP cameras, NVR storage, remote phone viewing)
+     * Video Intercoms (gate stations, indoor monitors, remote unlock)
+     * Biometric & RFID Access Control (fingerprint/face/card door access & attendance)
+     * Electric Fencing (perimeter energizers, battery backup, alarm integration)
+   - Ask helpful scoping questions (property type, number of entry points/cameras needed, location in Accra) and recommend a tailored site survey.
+
+3. Booking & Contact Handoff:
+   - Direct phone line: 020 434 2420
+   - Official WhatsApp: 054 558 0639
+   - Location: Abossey Okai / Accra, Ghana
+   - Mention the CloudTech companion mobile app when relevant for tracking repair progress or maintenance.
+   - Keep responses warm, professional, structured with short bullet points, and concise so they read cleanly inside a mobile/web chat widget.
+        `.trim();
+
+        let chatHistory = [];
+        let isGenerating = false;
+
+        function toggleAIChat() {
+            const drawer = document.getElementById('aiChatDrawer');
+            const isHidden = drawer.classList.contains('hidden');
+            if (isHidden) {
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+                setTimeout(() => document.getElementById('aiUserInput').focus(), 100);
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function openAIChat(prefillMessage = '') {
+            const drawer = document.getElementById('aiChatDrawer');
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+            if (prefillMessage) {
+                sendUserMessage(prefillMessage);
+            } else {
+                setTimeout(() => document.getElementById('aiUserInput').focus(), 100);
+            }
+        }
+
+        function resetAIChat() {
+            chatHistory = [];
+            const messagesBox = document.getElementById('aiChatMessages');
+            messagesBox.innerHTML = `
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-navy-800 border border-orangebrand/40 flex items-center justify-center text-orangebrand text-xs shrink-0 mt-0.5">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="bg-navy-900 border border-navy-700 rounded-2xl rounded-tl-none px-3.5 py-2.5 text-slate-200 leading-relaxed">
+                        Conversation reset! How can <strong class="text-white">Undercloud AI</strong> assist you with device repairs or <strong class="text-orangebrand">Undercloud Security</strong> today?
+                    </div>
+                </div>
+            `;
+        }
+
+        function sendQuickChip(text) {
+            if (isGenerating) return;
+            sendUserMessage(text);
+        }
+
+        function handleAIChatSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('aiUserInput');
+            const text = input.value.trim();
+            if (!text || isGenerating) return;
+            input.value = '';
+            sendUserMessage(text);
+        }
+
+        function formatAIText(rawText) {
+            const escaped = rawText
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+            return escaped
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-white">$1</strong>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function appendChatBubble(role, text) {
+            const messagesBox = document.getElementById('aiChatMessages');
+            const wrapper = document.createElement('div');
+
+            if (role === 'user') {
+                wrapper.className = 'flex items-end justify-end';
+                wrapper.innerHTML = `
+                    <div class="max-w-[82%] orange-cta rounded-2xl rounded-br-none px-3.5 py-2.5 leading-relaxed shadow-sm">
+                        ${formatAIText(text)}
+                    </div>
+                `;
+            } else {
+                wrapper.className = 'flex items-start gap-2.5';
+                wrapper.innerHTML = `
+                    <div class="w-7 h-7 rounded-lg bg-navy-800 border border-orangebrand/40 flex items-center justify-center text-orangebrand text-xs shrink-0 mt-0.5">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="max-w-[85%] bg-navy-900 border border-navy-700 rounded-2xl rounded-tl-none px-3.5 py-2.5 text-slate-200 leading-relaxed">
+                        ${formatAIText(text)}
+                    </div>
+                `;
+            }
+
+            messagesBox.appendChild(wrapper);
+            messagesBox.scrollTop = messagesBox.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const messagesBox = document.getElementById('aiChatMessages');
+            const indicator = document.createElement('div');
+            indicator.id = 'aiTypingIndicator';
+            indicator.className = 'flex items-start gap-2.5';
+            indicator.innerHTML = `
+                <div class="w-7 h-7 rounded-lg bg-navy-800 border border-orangebrand/40 flex items-center justify-center text-orangebrand text-xs shrink-0 mt-0.5">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div class="bg-navy-900 border border-navy-700 rounded-2xl rounded-tl-none px-4 py-3 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-orangebrand typing-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-orangebrand-light typing-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-orangebrand typing-dot"></span>
+                </div>
+            `;
+            messagesBox.appendChild(indicator);
+            messagesBox.scrollTop = messagesBox.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('aiTypingIndicator');
+            if (indicator) indicator.remove();
+        }
+
+        async function fetchGeminiWithRetry(payload, maxRetries = 4) {
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=${apiKey}`;
+            let delay = 1000;
+
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (replyText) {
+                        return replyText;
+                    }
+                    throw new Error('Empty model response');
+                } catch (err) {
+                    if (attempt === maxRetries) {
+                        throw err;
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        async function sendUserMessage(userText) {
+            isGenerating = true;
+            const sendBtn = document.getElementById('aiSendBtn');
+            sendBtn.disabled = true;
+            sendBtn.classList.add('opacity-60');
+
+            appendChatBubble('user', userText);
+            chatHistory.push({ role: 'user', parts: [{ text: userText }] });
+            showTypingIndicator();
+
+            const payload = {
+                contents: chatHistory,
+                systemInstruction: {
+                    parts: [{ text: UNDERCLOUD_SYSTEM_INSTRUCTION }]
+                }
+            };
+
+            try {
+                const aiResponseText = await fetchGeminiWithRetry(payload);
+                removeTypingIndicator();
+                appendChatBubble('model', aiResponseText);
+                chatHistory.push({ role: 'model', parts: [{ text: aiResponseText }] });
+            } catch (error) {
+                removeTypingIndicator();
+                const fallbackMsg = "I'm having a brief connection hiccup reaching our live AI server. You can reach our Accra technicians immediately on WhatsApp at **054 558 0639** or call **020 434 2420**!";
+                appendChatBubble('model', fallbackMsg);
+            } finally {
+                isGenerating = false;
+                sendBtn.disabled = false;
+                sendBtn.classList.remove('opacity-60');
+            }
+        }
+
+        function sendChatSummaryToWhatsApp() {
+            let summaryLines = ["*UNDERCLOUD AI CHAT SUMMARY*"];
+            if (chatHistory.length === 0) {
+                summaryLines.push("Hi Undercloud Technology! I visited your website and would like assistance with a device repair or security installation.");
+            } else {
+                const recentTurns = chatHistory.slice(-6);
+                recentTurns.forEach(turn => {
+                    const speaker = turn.role === 'user' ? 'Customer' : 'Undercloud AI';
+                    const cleanText = turn.parts[0].text.replace(/\*\*/g, '').slice(0, 260);
+                    summaryLines.push(`• *${speaker}:* ${cleanText}`);
+                });
+            }
+            const waUrl = `https://wa.me/233545580639?text=${encodeURIComponent(summaryLines.join('\n'))}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+    </script>
+</body>
+</html>
